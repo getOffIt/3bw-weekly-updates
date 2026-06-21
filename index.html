@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3BW Weekly Update - 22 June 2026</title>
+    <meta
+      name="description"
+      content="3BW weekly class update for the week commencing Monday 22 June 2026."
+    >
+    <style>
+      :root {
+        --ink: #18202a;
+        --muted: #5c6978;
+        --paper: #fbfaf6;
+        --panel: #ffffff;
+        --line: #d8ded7;
+        --green: #1f7a5a;
+        --green-soft: #e7f4ec;
+        --blue: #2266a6;
+        --blue-soft: #e8f1fb;
+        --gold: #b56d14;
+        --gold-soft: #fff0d8;
+        --rose: #ad3656;
+        --rose-soft: #fde8ef;
+        --shadow: 0 20px 50px rgba(24, 32, 42, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        min-height: 100vh;
+      }
+
+      .masthead {
+        background:
+          linear-gradient(135deg, rgba(31, 122, 90, 0.92), rgba(34, 102, 166, 0.9)),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='720' viewBox='0 0 1200 720'%3E%3Crect width='1200' height='720' fill='%23f8df9f'/%3E%3Cpath d='M0 550c150-64 290-68 420-13 140 59 284 64 430 16 119-40 236-49 350-26v193H0z' fill='%23f4b96a'/%3E%3Cpath d='M140 122h920v390H140z' fill='%23ffffff' opacity='.84'/%3E%3Cpath d='M188 170h360v28H188zm0 72h820v18H188zm0 52h700v18H188zm0 52h760v18H188zm0 52h560v18H188z' fill='%237a8b9d' opacity='.85'/%3E%3Ccircle cx='955' cy='189' r='45' fill='%23d95757' opacity='.88'/%3E%3Cpath d='M828 160l58 58 118-118' fill='none' stroke='%231f7a5a' stroke-width='28' stroke-linecap='round' stroke-linejoin='round' opacity='.9'/%3E%3C/svg%3E");
+        background-size: cover;
+        background-position: center;
+        color: white;
+      }
+
+      .masthead-inner {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 42px 0 48px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 780px;
+        font-size: clamp(2.25rem, 6vw, 5rem);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 7px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        color: white;
+        font-size: 0.95rem;
+        font-weight: 700;
+        backdrop-filter: blur(6px);
+      }
+
+      main {
+        width: min(1100px, calc(100% - 32px));
+        margin: -24px auto 48px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .section,
+      .copy-panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .section {
+        margin-bottom: 18px;
+        overflow: hidden;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 1.12rem;
+        letter-spacing: 0;
+      }
+
+      .date-tag {
+        flex: 0 0 auto;
+        border-radius: 6px;
+        padding: 5px 9px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        font-size: 0.8rem;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .section-body {
+        padding: 18px 20px 20px;
+      }
+
+      .notice-list {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .notice {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .when {
+        min-height: 58px;
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.05;
+      }
+
+      .when span {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .notice strong {
+        display: block;
+        margin-bottom: 3px;
+      }
+
+      .notice p,
+      .homework-item p,
+      .callout p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .homework {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .homework-item {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        background: #fff;
+      }
+
+      .homework-item h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+      }
+
+      .callout {
+        padding: 18px;
+        border-radius: 8px;
+        background: var(--gold-soft);
+        border: 1px solid #f0c56f;
+      }
+
+      .callout h2 {
+        margin: 0 0 8px;
+        font-size: 1.22rem;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 13px;
+        border-radius: 7px;
+        border: 1px solid transparent;
+        background: var(--ink);
+        color: white;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        background: white;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+
+      .side-stack {
+        display: grid;
+        gap: 18px;
+      }
+
+      .quick-dates {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .quick-date {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 12px;
+        border-radius: 8px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--rose);
+      }
+
+      .copy-panel {
+        padding: 18px;
+      }
+
+      .copy-panel h2 {
+        margin: 0 0 10px;
+        font-size: 1.1rem;
+      }
+
+      pre {
+        margin: 0;
+        max-height: 390px;
+        overflow: auto;
+        white-space: pre-wrap;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        padding: 14px;
+        background: #111820;
+        color: #f7fbff;
+        font: 0.9rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      .copy-button {
+        width: 100%;
+        margin-top: 12px;
+        cursor: pointer;
+      }
+
+      .status {
+        min-height: 22px;
+        margin: 8px 0 0;
+        color: var(--green);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      footer {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto 32px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 820px) {
+        .grid,
+        .homework {
+          grid-template-columns: 1fr;
+        }
+
+        main {
+          margin-top: -18px;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .masthead-inner {
+          padding: 30px 0 42px;
+        }
+
+        .section-header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .notice {
+          grid-template-columns: 1fr;
+        }
+
+        .when {
+          min-height: 42px;
+          justify-content: start;
+          padding: 10px;
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div class="masthead-inner">
+          <p class="eyebrow">St Mary's &amp; St Peter's · 3BW</p>
+          <h1>Weekly update for 22-28 June</h1>
+          <div class="summary" aria-label="Highlights">
+            <span class="pill">Extra PE kit Monday</span>
+            <span class="pill">No ties all week</span>
+            <span class="pill">BBQ volunteers needed</span>
+            <span class="pill">Mufti Friday</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="grid">
+          <div>
+            <section class="section">
+              <div class="section-header">
+                <h2>This Week</h2>
+                <span class="date-tag">w/c Monday 22 June 2026</span>
+              </div>
+              <div class="section-body">
+                <ul class="notice-list">
+                  <li class="notice">
+                    <div class="when">Mon<span>22 Jun</span></div>
+                    <div>
+                      <strong>Extra Year 3 PE kit</strong>
+                      <p>Year 3 need PE kit in school for an extra tennis PE lesson.</p>
+                    </div>
+                  </li>
+                  <li class="notice">
+                    <div class="when">Mon<span>10am</span></div>
+                    <div>
+                      <strong>Golden Tickets first release</strong>
+                      <p>Summer Fair Golden Tickets go live at 10am via the Friends PTA Events page.</p>
+                    </div>
+                  </li>
+                  <li class="notice">
+                    <div class="when">All<span>Week</span></div>
+                    <div>
+                      <strong>Hot weather setup</strong>
+                      <p>No ties this week. Please send hats and water bottles, and apply sun cream before school.</p>
+                    </div>
+                  </li>
+                  <li class="notice">
+                    <div class="when">Tue/Thu<span>PE</span></div>
+                    <div>
+                      <strong>Usual PE days</strong>
+                      <p>PE remains Tuesday and Thursday this term, alongside the extra Monday tennis lesson.</p>
+                    </div>
+                  </li>
+                  <li class="notice">
+                    <div class="when">Thu<span>25 Jun</span></div>
+                    <div>
+                      <strong>Nourish food taster</strong>
+                      <p>Nourish food taster at school.</p>
+                    </div>
+                  </li>
+                  <li class="notice">
+                    <div class="when">Fri<span>26 Jun</span></div>
+                    <div>
+                      <strong>Mufti Day and deadlines</strong>
+                      <p>KS2 children are asked to bring a chocolate contribution for the Summer Fair sweets tombola. Spirited Arts entries are also due.</p>
+                    </div>
+                  </li>
+                  <li class="notice">
+                    <div class="when">Fri<span>10am</span></div>
+                    <div>
+                      <strong>Golden Tickets second release</strong>
+                      <p>The second Summer Fair Golden Tickets release goes live at 10am.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-header">
+                <h2>Homework</h2>
+                <span class="date-tag">Verified from Classroom</span>
+              </div>
+              <div class="section-body">
+                <div class="homework">
+                  <article class="homework-item">
+                    <h3>Spellings</h3>
+                    <p>Words where <strong>y</strong> makes the /i/ sound. Must do a Spelling Frame test; should write down and memorise the words; could write one sentence using as many of the words as possible. Also keep practising common exception words.</p>
+                  </article>
+                  <article class="homework-item">
+                    <h3>Maths</h3>
+                    <p>Homework book pages <strong>111-112</strong>, about 20 minutes. Books need to be back in on Tuesday.</p>
+                  </article>
+                  <article class="homework-item">
+                    <h3>TT Rockstars</h3>
+                    <p>Allocated sessions, with <strong>5 minutes of Garage</strong> first before other games unlock.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-body">
+                <div class="callout">
+                  <h2>3BW BBQ Stall Volunteers</h2>
+                  <p>3BW are running the BBQ stall at the Summer Fair on Saturday 4 July and need volunteers to help cover shifts.</p>
+                  <div class="button-row">
+                    <a class="button" href="https://docs.google.com/spreadsheets/d/10kEZMsnkg7a7unUolYYpMdhKaFOy4B3kdmUPMTyDp2M/edit?gid=0#gid=0">Open sign-up sheet</a>
+                    <a class="button secondary" href="https://www.pta-events.co.uk/friendsofsmsp/">Friends PTA Events</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="side-stack" aria-label="More information">
+            <section class="section">
+              <div class="section-header">
+                <h2>Coming Up</h2>
+              </div>
+              <div class="section-body">
+                <ul class="quick-dates">
+                  <li class="quick-date"><span class="dot"></span><strong>Saturday 4 July:</strong> Summer Fair</li>
+                  <li class="quick-date"><span class="dot"></span><strong>Thursday 9 July:</strong> KS2 Sports Day</li>
+                  <li class="quick-date"><span class="dot"></span><strong>Friday 17 July:</strong> End of term, 2pm finish</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="copy-panel">
+              <h2>WhatsApp Copy</h2>
+              <pre id="whatsapp-copy">*3BW update - w/c Monday 22 June*
+
+A few reminders for the week ahead:
+
+*Monday 22 June*
+• Year 3 need PE kit in school for an extra tennis PE lesson.
+• Summer Fair Golden Tickets first release goes live at 10am: https://www.pta-events.co.uk/friendsofsmsp/
+
+*All week*
+• No ties due to the hot weather. Please send hats, water bottles and apply sun cream.
+• Usual PE is Tuesday and Thursday, so please keep PE kit in mind too.
+
+*Homework*
+• Spellings: words where y makes the /i/ sound. Must do a Spelling Frame test; should write down and memorise the words; could write one sentence using as many of the words as possible. Also keep practising common exception words.
+• Maths: homework book pages 111-112, about 20 minutes. Books need to be back in on Tuesday.
+• TT Rockstars: allocated sessions, with 5 minutes of Garage first before other games unlock.
+
+*Thursday 25 June*
+• Nourish food taster at school.
+
+*Friday 26 June*
+• Mufti Day for the Summer Fair sweets tombola: KS2 children are asked to bring a chocolate contribution.
+• Golden Tickets second release goes live at 10am.
+• Spirited Arts Competition entries are due.
+
+*Summer Fair*
+• Summer Fair is Saturday 4 July.
+• 3BW are running the BBQ stall and need volunteers to help cover shifts. Please sign up here if you can help: https://docs.google.com/spreadsheets/d/10kEZMsnkg7a7unUolYYpMdhKaFOy4B3kdmUPMTyDp2M/edit?gid=0#gid=0
+
+*Coming up*
+• KS2 Sports Day: Thursday 9 July.
+• End of term: Friday 17 July, 2pm finish.
+
+Thanks,
+Frances, Karin and Priya</pre>
+              <button class="button copy-button" type="button" id="copy-button">Copy update</button>
+              <p class="status" id="copy-status" aria-live="polite"></p>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <footer>
+        Updated Sunday 21 June 2026. Shared by the 3BW class reps.
+      </footer>
+    </div>
+
+    <script>
+      const button = document.getElementById("copy-button");
+      const source = document.getElementById("whatsapp-copy");
+      const status = document.getElementById("copy-status");
+
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          status.textContent = "Copied.";
+        } catch {
+          status.textContent = "Select the text above to copy.";
+        }
+      });
+    </script>
+  </body>
+</html>
